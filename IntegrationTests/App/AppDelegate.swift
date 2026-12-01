@@ -3,17 +3,30 @@ import PPTextField
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-
     func application(
         _ application: UIApplication,
-        didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil
-    ) -> Bool {
-        let window = UIWindow(frame: UIScreen.main.bounds)
+        configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+        configuration.delegateClass = SceneDelegate.self
+        return configuration
+    }
+}
+
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
         window.rootViewController = PriceController()
         self.window = window
         window.makeKeyAndVisible()
-        return true
     }
 }
 
@@ -37,7 +50,16 @@ final class PriceController: UIViewController {
             accepted?.text = "Accepted: " + (field.text ?? "")
         }
 
-        let stack = UIStackView(arrangedSubviews: [price, accepted])
+        let selectAll = UIButton(type: .system, primaryAction: UIAction(title: "Select all") { _ in
+            price.selectAll(nil)
+        })
+        let paste = UIButton(type: .system, primaryAction: UIAction(title: "Paste fixture") { _ in
+            let value = price.text == "7" ? "34.56" : "12.345"
+            price.selectAll(nil)
+            price.paste(itemProviders: [NSItemProvider(object: value as NSString)])
+        })
+
+        let stack = UIStackView(arrangedSubviews: [price, accepted, selectAll, paste])
         stack.axis = .vertical
         stack.spacing = 12
         stack.translatesAutoresizingMaskIntoConstraints = false
