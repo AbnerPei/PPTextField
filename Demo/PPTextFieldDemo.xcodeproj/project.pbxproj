@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		261E83FD594FF383031E4D73 /* DemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C5975E7EE03C82610B13E3 /* DemoViewController.swift */; };
+		564FC0D2A4D54FEFC7DB9396 /* PPTextField in Frameworks */ = {isa = PBXBuildFile; productRef = 162B0E8D7B3A3B120D153C83 /* PPTextField */; };
+		83F2A7F8715E7E3C0370C92C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3564FD01084247F6ACF777BC /* AppDelegate.swift */; };
+		A4B257258D235C4E0405C537 /* PPTextFieldDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F1C5B5351E350C3A879282B /* PPTextFieldDemoUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A67F3519CDF8F8C78A705223 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FED2F8276C911A659FC2294D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B6F700A55B00C9B2D61E7823;
+			remoteInfo = PPTextFieldDemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01F55AC8E478A14F22054E3B /* PPTextFieldDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PPTextFieldDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3564FD01084247F6ACF777BC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3E7EDC6E35CF9D11E73A1CD3 /* PPTextField-Swift */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "PPTextField-Swift"; path = ..; sourceTree = SOURCE_ROOT; };
+		4F1C5B5351E350C3A879282B /* PPTextFieldDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PPTextFieldDemoUITests.swift; sourceTree = "<group>"; };
+		78C5975E7EE03C82610B13E3 /* DemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoViewController.swift; sourceTree = "<group>"; };
+		9636E4B0FC600211FE7B50B9 /* PPTextFieldDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PPTextFieldDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F64C655898A6E289887A8EFC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				564FC0D2A4D54FEFC7DB9396 /* PPTextField in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5517E1F53427B6596E8F4190 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01F55AC8E478A14F22054E3B /* PPTextFieldDemo.app */,
+				9636E4B0FC600211FE7B50B9 /* PPTextFieldDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6571A2BB343E17FEECE98D22 = {
+			isa = PBXGroup;
+			children = (
+				79C3881EF1BF936C0777DDD6 /* App */,
+				7CB7044B538AED4BC97FE431 /* Packages */,
+				E83BF62A6033797BAEA98F53 /* UITests */,
+				5517E1F53427B6596E8F4190 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		79C3881EF1BF936C0777DDD6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3564FD01084247F6ACF777BC /* AppDelegate.swift */,
+				78C5975E7EE03C82610B13E3 /* DemoViewController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7CB7044B538AED4BC97FE431 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3E7EDC6E35CF9D11E73A1CD3 /* PPTextField-Swift */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		E83BF62A6033797BAEA98F53 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				4F1C5B5351E350C3A879282B /* PPTextFieldDemoUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5C48CE5BF431F7C4E720A99B /* PPTextFieldDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5607628A600047E1F23D8D1E /* Build configuration list for PBXNativeTarget "PPTextFieldDemoUITests" */;
+			buildPhases = (
+				B33E1E04459438D629B0AFCA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0A4728F272859090F7460DBE /* PBXTargetDependency */,
+			);
+			name = PPTextFieldDemoUITests;
+			packageProductDependencies = (
+			);
+			productName = PPTextFieldDemoUITests;
+			productReference = 9636E4B0FC600211FE7B50B9 /* PPTextFieldDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B6F700A55B00C9B2D61E7823 /* PPTextFieldDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5427193E867D907761FF6AE /* Build configuration list for PBXNativeTarget "PPTextFieldDemo" */;
+			buildPhases = (
+				9E600F420FD6B7221258CA10 /* Sources */,
+				F64C655898A6E289887A8EFC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PPTextFieldDemo;
+			packageProductDependencies = (
+				162B0E8D7B3A3B120D153C83 /* PPTextField */,
+			);
+			productName = PPTextFieldDemo;
+			productReference = 01F55AC8E478A14F22054E3B /* PPTextFieldDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FED2F8276C911A659FC2294D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5C48CE5BF431F7C4E720A99B = {
+						TestTargetID = B6F700A55B00C9B2D61E7823;
+					};
+				};
+			};
+			buildConfigurationList = 54D54D742D432F152385FD5F /* Build configuration list for PBXProject "PPTextFieldDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6571A2BB343E17FEECE98D22;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				427CCBDA8F810C6D19DE3EF2 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5517E1F53427B6596E8F4190 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B6F700A55B00C9B2D61E7823 /* PPTextFieldDemo */,
+				5C48CE5BF431F7C4E720A99B /* PPTextFieldDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9E600F420FD6B7221258CA10 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83F2A7F8715E7E3C0370C92C /* AppDelegate.swift in Sources */,
+				261E83FD594FF383031E4D73 /* DemoViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B33E1E04459438D629B0AFCA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4B257258D235C4E0405C537 /* PPTextFieldDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0A4728F272859090F7460DBE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B6F700A55B00C9B2D61E7823 /* PPTextFieldDemo */;
+			targetProxy = A67F3519CDF8F8C78A705223 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0E7D4754AED84A4B9824F977 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7A619D0DBC9382AEB2A280BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.abnerpei.pptextfield.demo.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PPTextFieldDemo;
+			};
+			name = Debug;
+		};
+		7C27F8996BB226DD06481EDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.abnerpei.pptextfield.demo.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PPTextFieldDemo;
+			};
+			name = Release;
+		};
+		A87A2F75E9B9F6690FB4546C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.abnerpei.pptextfield.demo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CB1280FF025436A249B1C211 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.abnerpei.pptextfield.demo;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F5C6B3BF7CE6E090F878C894 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		54D54D742D432F152385FD5F /* Build configuration list for PBXProject "PPTextFieldDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5C6B3BF7CE6E090F878C894 /* Debug */,
+				0E7D4754AED84A4B9824F977 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5607628A600047E1F23D8D1E /* Build configuration list for PBXNativeTarget "PPTextFieldDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A619D0DBC9382AEB2A280BB /* Debug */,
+				7C27F8996BB226DD06481EDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5427193E867D907761FF6AE /* Build configuration list for PBXNativeTarget "PPTextFieldDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB1280FF025436A249B1C211 /* Debug */,
+				A87A2F75E9B9F6690FB4546C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		427CCBDA8F810C6D19DE3EF2 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		162B0E8D7B3A3B120D153C83 /* PPTextField */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PPTextField;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FED2F8276C911A659FC2294D /* Project object */;
+}

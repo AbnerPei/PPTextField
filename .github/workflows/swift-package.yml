@@ -14,20 +14,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # xcodebuild otherwise selects the legacy Objective-C demo project.
-          package_dir=$(mktemp -d)
-          trap 'rm -rf "$package_dir"' EXIT
-          git archive HEAD Package.swift Sources Tests | tar -x -C "$package_dir"
-          cd "$package_dir"
-          xcodebuild -list
           device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in reversed(list(d.items())) if ".iOS-" in k for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
           xcodebuild test -scheme PPTextField -destination "platform=iOS Simulator,id=$device_id" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
-      - name: Test keyboard input in a consuming UIKit app
+      - name: Test PPTextFieldDemo on iOS simulator
         shell: bash
         run: |
           set -euo pipefail
-          command -v xcodegen >/dev/null || brew install xcodegen
-          cd IntegrationTests
-          xcodegen generate
           device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in reversed(list(d.items())) if ".iOS-" in k for x in v if x["name"].startswith("iPhone") and x["isAvailable"]))')
-          xcodebuild test -project KeyboardSmoke.xcodeproj -scheme KeyboardSmoke -destination "platform=iOS Simulator,id=$device_id" -parallel-testing-enabled NO
+          xcodebuild test -project Demo/PPTextFieldDemo.xcodeproj -scheme PPTextFieldDemo -destination "platform=iOS Simulator,id=$device_id" -parallel-testing-enabled NO
