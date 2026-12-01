@@ -1,6 +1,6 @@
 # PPTextField
 
-纯 Swift + UIKit 的 `UITextField` 子类。支持 iOS 16+，没有第三方依赖。原 Objective-C CocoaPods 版本及其用法见 [旧版 README](README-ObjectiveC.md)。
+纯 Swift + UIKit 的 `UITextField` 子类。支持 iOS 16+，没有第三方依赖。旧 Objective-C 版本保留在 [0.0.3 标签](https://github.com/AbnerPei/PPTextField/tree/0.0.3)。
 
 ## Swift Package Manager
 
@@ -10,7 +10,7 @@
 https://github.com/AbnerPei/PPTextField.git
 ```
 
-此 Swift 重写以 **1.0.0** 作为首个稳定版（需维护者创建并推送标签后，以上 URL 才可按版本安装）。本地开发时选择 **Add Local…**，添加仓库根目录并为目标链接 `PPTextField`。
+此 Swift 重写以 **1.0.0** 作为首个稳定版。本地开发时选择 **Add Local…**，添加仓库根目录并为目标链接 `PPTextField`。
 
 ## UIKit 纯代码示例
 
@@ -29,7 +29,13 @@ field.onTextChanged = { field in
 }
 ```
 
-见 [Auto Layout 示例](Examples/PriceViewController.swift)。
+见 [最小 Auto Layout 示例](Examples/PriceViewController.swift)。
+
+## 运行 PPTextFieldDemo
+
+用 Xcode 打开 `Demo/PPTextFieldDemo.xcodeproj`，选择共享方案 **PPTextFieldDemo** 和 iOS 模拟器，按 **⌘R**。工程引用上一级的本地 Swift package，无需安装工具或重新生成工程。
+
+滚动查看金额、昵称、验证码、手机号和密码。金额示例可点选全选替换、粘贴有效或无效样本，也可用 `setValidatedText(_:notify:)` 从代码赋值。昵称可用 Return 查看回调，键盘上的 Done 可查看结束编辑反馈。密码示例仅显示通过校验的字符数。
 
 ### 输入规则
 
@@ -50,6 +56,9 @@ Swift Package 的 API 不与旧版源码兼容。原来的属性开关改为 `ru
 
 ## 验证
 
-在 Xcode 中打开根目录的 `Package.swift`，选 iOS 模拟器运行测试。仓库中的 workflow 会在 GitHub Actions 上执行同一套测试。发布前还应在真机手动测试拼音候选提交、粘贴、全选替换、光标、Clear 和 Return；单元测试不覆盖系统键盘的真实事件顺序。
+- 包测试：在 Xcode 中打开根目录的 `Package.swift`，选择 **PPTextField** 方案和 iOS 模拟器，按 **⌘U**。
+- Demo UI 测试：打开 `Demo/PPTextFieldDemo.xcodeproj`，选择 **PPTextFieldDemo** 方案和 iOS 模拟器，按 **⌘U**。
+
+GitHub Actions 会运行两套测试。真实中文输入法的候选词选择及提交需要真机手动验证。
 
 [MIT License](LICENSE)
