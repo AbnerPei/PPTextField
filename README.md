@@ -1,25 +1,55 @@
-### PPTextField来由：
-> 做项目，经常遇到输入内容的各种限制，说来说去，无非都是UITextField的功能，但是各种限制，不同公司不同要求，不同功能不同要求等等，如果每一次都写一大堆的tf代理方法，配合各种限制、截取，未免有些太过于麻烦，可能自己比较懒不想每次都写（其实跟自己做的项目有关：比如整个界面就是添加商品：**商品名称**`(不能输入特殊字符)`、**商品编码**`(纯数字，必须13位)`、**商品价格**`（第一个字符不能为0，一个小数点，保留2位等）`  **and so on** !），我就想着怎么用一个属性就可以做到，于是在去年10月份写了一个初步的，昨天(`2017-03-18`)刚好最近项目遇到的比较多，自己就又重新整理优化下，于是有了它的更好的成品。
-> >各种限制，可以灵活组合，如有问题，欢迎提issue！
-#### PPTextField属性S：`（个人觉得表格更好）`
-|    属性名    | 属性介绍 |    使用注意   | 
-| :-------: | :--- |:----: | 
-| **isClearWhileEditing** |  【1-001】是否当编辑的时候显示clearButton 默认为yes | `无` | 
-| **isSpecialCharacter**     | 【1-002】是否可以输入特殊字符 （默认YES，即可以输入）  |  `特殊字符：除数字、字母、汉字外的字符`|  
-| **canInputCharacters**      | 【1-003】可以输入的字符串数组 【控制不可以输入特殊字符，但是某个或者某些特殊字符又是可以输入的】  |   `☠☠只有当isSpecialCharacter为NO时，有效☠☠ `     | 
-| **canotInputCharacters**      | 【1-004】不可以输入的字符串数组   |   `全局限制，没有前提条件 `     |  
-| **isOnlyNumber**      | 【1-005】是否只能输入数字,默认为NO  |   `无 `     |  
-| **maxNumberCount**      | 【1-006】最多纯数字个数，比如手机11位，商品条码13位等  |   `☠☠设置了maxNumberCount,就默认 isOnlyNumber = YES☠☠ `     |  
-| **isPhoneNumber**      | 【1-007】是否是手机号码  |   ` ☠☠设置了isPhoneNumber,就默认 isOnlyNumber = YES && maxNumberCount == 11 ,此时maxTextLength和maxCharactersLength无效☠☠`     |  
-| **isPrice**      | 【1-008】价格(只有一个"."，小数点后保留2位小数) ◥◤首位输入0，第二位不是.，会自动补充.◥◤ |   ` ☠☠如果isPrice==YES,则isOnlyNumber=No,即使isOnlyNumber设置为YES也没用,此时canotInputCharacters无效☠☠`     |  
-| **isPriceHeaderPoint**      |  【1-009】价格是否允许以“.”开头，默认是不允许，如果允许，请设置为YES  |   ` ☠☠设置了isPriceHeaderPoint,则isPrice = YES,此时canotInputCharacters无效☠☠`     |  
-| **isPassword**      | 【1-010】是不是密码 （默认只能字母和数字）  |   `无 `     |  
-| **canInputPasswords**      | 【1-011】密码可以输入的字符串数组 【控制不可以输入特殊字符，但是某个或者某些特殊字符又是可以输入的】  |   `☠☠只有当isPassword为YES时，有效 ☠☠ `     |  
-| **maxTextLength**      | 【1-012】tf.text最大长度（不考虑中英文）  |   `无 `     |  
-| **maxCharactersLength**      | 【1-013】字符串最大长度（一个中文2个字符，一个英文1个字符【中文输入法下的都算中文】）  |   `无 `     |  
-| **ppTextfieldTextChangedBlock**      | 【2-001】文本框字符变动，回调block【实时监测tf的文字】  |   ` block回调`     |  
-| **ppTextFieldEndEditBlock**      | 【2-002】结束编辑or失去第一响应，回调block  |   `block回调 `     |  
-| **ppTextFieldReturnTypeBlock**      | 【2-003】键盘右下角returnType点击  |   `block回调 `     |  
+# PPTextField
 
-> 稍后会更新demo示例！！！
- 
+纯 Swift + UIKit 的 `UITextField` 子类。支持 iOS 16+，没有第三方依赖。原 Objective-C CocoaPods 版本及其用法见 [旧版 README](README-ObjectiveC.md)。
+
+## Swift Package Manager
+
+在 Xcode 中选择 **File → Add Package Dependencies…**，输入：
+
+```text
+https://github.com/AbnerPei/PPTextField.git
+```
+
+此 Swift 重写以 **1.0.0** 作为首个稳定版（需维护者创建并推送标签后，以上 URL 才可按版本安装）。本地开发时选择 **Add Local…**，添加仓库根目录并为目标链接 `PPTextField`。
+
+## UIKit 纯代码示例
+
+```swift
+import UIKit
+import PPTextField
+
+let field = PPTextField(frame: .zero)
+field.rules = .init(mode: .decimal(fractionDigits: 2), maximumLength: 12)
+field.keyboardType = .decimalPad
+field.borderStyle = .roundedRect
+
+field.onTextChanged = { field in
+    // 这里只处理通过验证、已提交的输入。不要记录密码或敏感信息。
+    // 例如：用 field.text 更新 UI 或表单状态。
+}
+```
+
+见 [Auto Layout 示例](Examples/PriceViewController.swift)。
+
+### 输入规则
+
+- `.text`（默认）：普通文本。可配置特殊字符和允许/禁止字符集合。
+- `.digits`：ASCII 数字 0–9。可结合 `maximumLength`。
+- `.phone`：最多 11 位 ASCII 数字，仅约束输入，不验证手机号是否有效。
+- `.decimal(...)`：默认使用小数点，允许两位小数，可指定逗号等分隔符；需与键盘/地区选择保持一致。编辑中的空串、`0.` 等不是业务层的最终数值。
+- `.password`：默认 ASCII 字母和数字。可添加允许字符；自行设置 `isSecureTextEntry = true`。
+- 长度以 Swift `Character` 计算；如需非 ASCII 字素按两位计，可设 `lengthCounting: .nonASCIIAsTwo`。
+
+普通键入、粘贴和全选替换都检查编辑后的完整字符串。非法输入回退到上一条有效文本。中文等输入法的候选文本不提前校验，提交后再验证。使用 `onTextChanged` 读取校验后的编辑结果：原生 `.editingChanged` 的其他 target 不保证在库内部校验以后运行。
+
+代码赋值请用 `setValidatedText(_:notify:)`。原生 `text` 仍可直接赋值，但不自动校验。可同时保留原有 `UITextFieldDelegate`。`onEditingEnded` 和 `onReturn` 分别对应 UIKit 的结束编辑和 Return 事件，具体键盘是否提供 Return 由系统决定。
+
+## 从 Objective-C 版迁移
+
+Swift Package 的 API 不与旧版源码兼容。原来的属性开关改为 `rules.mode`，三个回调改为 `onTextChanged`、`onEditingEnded`、`onReturn`。不再自动改写小数前缀（例如把 `01` 改成 `0.1`），也不再提供内部 assistant。不要给同一 App target 同时链接旧版 Pod 和新版 Swift Package。
+
+## 验证
+
+在 Xcode 中打开根目录的 `Package.swift`，选 iOS 模拟器运行测试。仓库中的 workflow 会在 GitHub Actions 上执行同一套测试。发布前还应在真机手动测试拼音候选提交、粘贴、全选替换、光标、Clear 和 Return；单元测试不覆盖系统键盘的真实事件顺序。
+
+[MIT License](LICENSE)
